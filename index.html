@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان کریم — Ramadan Daily Tracker 1447</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #06090F;
+  --deep: #0B1120;
+  --card: #0F1929;
+  --card2: #141E30;
+  --card3: #192233;
+  --border: rgba(201,168,76,0.14);
+  --border2: rgba(201,168,76,0.08);
+  --gold: #C9A84C;
+  --gold2: #F0D080;
+  --gold3: #8B6820;
+  --gold4: rgba(201,168,76,0.12);
+  --teal: #2DD4BF;
+  --teal2: #0D9488;
+  --green: #34D399;
+  --green2: #059669;
+  --purple: #A78BFA;
+  --purple2: #7C3AED;
+  --rose: #F87171;
+  --rose2: #BE123C;
+  --blue: #60A5FA;
+  --blue2: #1D4ED8;
+  --amber: #FCD34D;
+  --text: #E8DFC8;
+  --text2: #B8A98A;
+  --muted: #5A6373;
+  --muted2: #3D4553;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+/* Atmospheric background */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(13,148,136,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(167,139,250,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 15% 85%, rgba(201,168,76,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(45,212,191,0.02) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+.stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.star{
+  position:absolute;border-radius:50%;background:white;
+  animation:twinkle var(--dur,3s) ease-in-out infinite var(--delay,0s);
+}
+@keyframes twinkle{
+  0%,100%{opacity:var(--min,0.1);transform:scale(1)}
+  50%{opacity:var(--max,0.8);transform:scale(1.4)}
+}
+
+.page{
+  position:relative;z-index:1;
+  max-width:900px;margin:0 auto;
+  padding:0 16px 100px;
+}
+
+/* ── URDU FONT UTILITY ── */
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  line-height: 2.2;
+}
+.arabic {
+  font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+  direction: rtl;
+  line-height: 2;
+}
+.amiri { font-family: 'Amiri', serif; }
+
+/* ── HEADER ── */
+header{
+  text-align:center;
+  padding:48px 0 32px;
+  position:relative;
+}
+.moon-emoji{
+  font-size:3.2rem;display:block;margin-bottom:6px;
+  filter:drop-shadow(0 0 18px rgba(201,168,76,0.55));
+  animation:moonFloat 4.5s ease-in-out infinite;
+}
+@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+
+.main-title-arabic{
+  font-family:'Noto Naskh Arabic','Amiri',serif;
+  font-size:clamp(2.2rem,7vw,3.8rem);
+  color:var(--gold2);
+  text-shadow:0 0 35px rgba(201,168,76,0.4);
+  line-height:1.3;
+  direction:rtl;
+  margin-bottom:4px;
+}
+.main-title-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:clamp(1rem,3vw,1.3rem);
+  color:var(--text2);
+  direction:rtl;
+  line-height:2;
+  margin-bottom:8px;
+}
+.main-title-en{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.1rem,3.5vw,1.6rem);
+  font-weight:400;font-style:italic;
+  color:var(--text);letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+/* Date badge */
+.date-badge{
+  display:inline-flex;align-items:center;gap:16px;
+  background:rgba(201,168,76,0.07);
+  border:1px solid var(--border);
+  border-radius:50px;padding:10px 24px;
+  backdrop-filter:blur(12px);
+  flex-wrap:wrap;justify-content:center;
+}
+.date-item{text-align:center}
+.date-num{font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold);display:block;line-height:1}
+.date-lbl{font-size:0.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.date-sep{width:1px;height:32px;background:var(--border)}
+
+/* ── DAILY VERSE / HADITH CARDS ── */
+.daily-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+@media(max-width:620px){.daily-cards{grid-template-columns:1fr}}
+
+.daily-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px 20px;
+  position:relative;overflow:hidden;
+}
+.daily-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--card-top, linear-gradient(90deg,var(--gold3),var(--gold2)));
+}
+.daily-card .card-icon{font-size:1.3rem;margin-bottom:8px}
+.daily-card .card-label{
+  font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;display:block;
+}
+.daily-card .arabic-text{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:1.05rem;color:var(--gold2);
+  direction:rtl;line-height:2;margin-bottom:8px;
+}
+.daily-card .urdu-text{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:0.85rem;color:var(--text2);
+  direction:rtl;line-height:2;margin-bottom:6px;
+}
+.daily-card .en-text{font-size:0.78rem;color:var(--muted);line-height:1.6;font-style:italic}
+.daily-card .source{font-size:0.65rem;color:rgba(201,168,76,0.5);margin-top:6px;letter-spacing:0.5px}
+.card-verse{--card-top:linear-gradient(90deg,var(--teal2),var(--teal))}
+.card-hadith{--card-top:linear-gradient(90deg,var(--purple2),var(--purple))}
+.loading-shimmer{
+  background:linear-gradient(90deg,var(--card2) 25%,var(--card3) 50%,var(--card2) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:6px;height:14px;margin:4px 0;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── RAMADAN PROGRESS ── */
+.ramadan-bar{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px 22px;margin-bottom:20px;
+}
+.ramadan-bar h3{font-family:'Amiri',serif;font-size:1rem;margin-bottom:14px;color:var(--text)}
+.bar-track{background:#0D1520;border-radius:100px;height:10px;overflow:visible;position:relative;margin-bottom:8px}
+.bar-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--teal2),var(--gold),var(--gold2));
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);position:relative;
+}
+.bar-fill::after{content:'🌙';position:absolute;right:-9px;top:-11px;font-size:1.1rem}
+.bar-labels{display:flex;justify-content:space-between;font-size:0.67rem;color:var(--muted);margin-top:6px}
+.ashra-markers{display:flex;justify-content:space-between;margin-top:8px;gap:4px}
+.ashra{
+  font-size:0.68rem;color:var(--muted);text-align:center;flex:1;
+  padding:6px 4px;background:rgba(255,255,255,0.02);
+  border-radius:8px;line-height:1.4;
+  border:1px solid transparent;
+}
+.ashra .urdu-small{font-family:'Noto Nastaliq Urdu',serif;font-size:0.7rem;display:block;direction:rtl;margin-top:2px}
+.ashra.active{color:var(--gold);background:rgba(201,168,76,0.08);border-color:var(--border)}
+
+/* ── PROGRESS RING + STATS ── */
+.progress-row{display:flex;align-items:center;justify-content:center;gap:32px;margin:20px 0 28px;flex-wrap:wrap}
+.ring-wrap{position:relative;width:130px;height:130px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#0D1520;stroke-width:7}
+.ring-prog{fill:none;stroke:url(#ringGrad);stroke-width:7;stroke-linecap:round;stroke-dasharray:316;stroke-dashoffset:316;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-pct{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold);line-height:1}
+.ring-sub{font-size:0.58rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 14px;text-align:center}
+.mini-stat-num{font-family:'Amiri',serif;font-size:1.4rem;color:var(--teal);display:block;line-height:1}
+.mini-stat-lbl{font-size:0.62rem;color:var(--muted);letter-spacing:0.3px;margin-top:3px;line-height:1.3}
+.mini-stat-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.72rem;color:var(--muted);direction:rtl;display:block}
+
+/* ── ASHRA DUA BANNER ── */
+.ashra-dua-banner{
+  border-radius:14px;padding:18px 22px;margin-bottom:20px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.ashra-dua-banner::before{content:'';position:absolute;inset:0;opacity:0.04}
+.adb-1{background:linear-gradient(135deg,rgba(45,212,191,0.08),rgba(201,168,76,0.05));border:1px solid rgba(45,212,191,0.2)}
+.adb-2{background:linear-gradient(135deg,rgba(167,139,250,0.08),rgba(201,168,76,0.05));border:1px solid rgba(167,139,250,0.2)}
+.adb-3{background:linear-gradient(135deg,rgba(248,113,113,0.08),rgba(201,168,76,0.05));border:1px solid rgba(248,113,113,0.2)}
+.adb-label{font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;display:block}
+.adb-1 .adb-label{color:var(--teal)}
+.adb-2 .adb-label{color:var(--purple)}
+.adb-3 .adb-label{color:var(--rose)}
+.adb-arabic{font-family:'Noto Naskh Arabic',serif;font-size:1.3rem;color:var(--gold2);direction:rtl;line-height:2.2;margin-bottom:8px}
+.adb-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.88rem;direction:rtl;line-height:2;color:var(--text2);margin-bottom:6px}
+.adb-en{font-style:italic;font-size:0.82rem;color:var(--muted);line-height:1.6}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;gap:4px;
+  margin-bottom:22px;
+  border-bottom:1px solid rgba(201,168,76,0.1);
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:9px 14px;background:none;border:none;
+  color:var(--muted);
+  font-family:'Crimson Pro',serif;font-size:0.9rem;
+  cursor:pointer;white-space:nowrap;position:relative;
+  transition:color 0.2s;
+}
+.tab-btn.active{color:var(--gold)}
+.tab-btn.active::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));
+  border-radius:2px 2px 0 0;
+}
+.tab-btn:hover:not(.active){color:var(--text2)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ── HABIT ITEMS ── */
+.section-head{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.section-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.section-head .lbl{font-size:0.66rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.section-head .lbl-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.75rem;color:var(--gold);direction:rtl;white-space:nowrap}
+
+.habit-list{display:flex;flex-direction:column;gap:7px}
+.habit{
+  background:var(--card);border:1px solid rgba(255,255,255,0.04);
+  border-radius:14px;padding:13px 16px;
+  display:flex;align-items:flex-start;gap:13px;
+  cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;
+}
+.habit::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--hcolor,var(--gold));border-radius:3px 0 0 3px;opacity:0;transition:opacity 0.2s}
+.habit:hover{border-color:rgba(201,168,76,0.18);transform:translateX(2px)}
+.habit.done{background:rgba(52,211,153,0.04);border-color:rgba(52,211,153,0.18)}
+.habit.done::before{opacity:1;--hcolor:var(--green)}
+.habit-chk{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,0.09);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s ease;background:transparent;margin-top:2px}
+.habit.done .habit-chk{background:var(--green);border-color:var(--green)}
+.habit-chk svg{opacity:0;transition:opacity 0.2s}
+.habit.done .habit-chk svg{opacity:1}
+.habit-body{flex:1;min-width:0}
+.habit-name{font-size:0.92rem;font-weight:600;margin-bottom:2px;transition:color 0.2s;line-height:1.3}
+.habit-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.85rem;color:var(--gold2);direction:rtl;display:block;margin-bottom:3px;line-height:2;opacity:0.9}
+.habit-arabic{font-family:'Noto Naskh Arabic',serif;font-size:0.95rem;color:var(--gold2);direction:rtl;display:block;margin-bottom:3px;line-height:1.8;opacity:0.8}
+.habit.done .habit-name{color:var(--green);text-decoration:line-through;opacity:0.6}
+.habit-desc{font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300}
+.habit-desc-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.78rem;color:var(--muted);direction:rtl;line-height:2;display:block;margin-top:3px}
+.habit-tag{font-size:0.62rem;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:600;letter-spacing:0.2px;align-self:flex-start;flex-shrink:0}
+.tag-salah{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.25)}
+.tag-quran{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.22)}
+.tag-zikr{background:rgba(45,212,191,0.08);color:var(--teal);border:1px solid rgba(45,212,191,0.2)}
+.tag-sadaqa{background:rgba(52,211,153,0.08);color:var(--green);border:1px solid rgba(52,211,153,0.2)}
+.tag-sunnah{background:rgba(248,113,113,0.08);color:var(--rose);border:1px solid rgba(248,113,113,0.2)}
+.reset-btn{background:none;border:1px solid rgba(255,255,255,0.07);border-radius:8px;color:var(--muted);padding:8px 18px;font-family:'Crimson Pro',serif;font-size:0.85rem;cursor:pointer;display:block;margin:18px auto 0;transition:all 0.2s}
+.reset-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── DUA CARDS ── */
+.dua-section-title{
+  font-family:'Amiri',serif;font-size:1.05rem;
+  color:var(--gold2);margin:22px 0 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.dua-section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+.dua-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.dua-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--dtop,linear-gradient(90deg,var(--gold3),var(--gold2)))}
+.dua-card .arabic-text{font-family:'Noto Naskh Arabic',serif;font-size:1.15rem;color:var(--gold2);direction:rtl;line-height:2.2;margin-bottom:8px;text-shadow:0 0 15px rgba(201,168,76,0.1)}
+.dua-card .urdu-text{font-family:'Noto Nastaliq Urdu',serif;font-size:0.88rem;color:var(--text2);direction:rtl;line-height:2;margin-bottom:6px}
+.dua-card .en-text{font-style:italic;font-size:0.8rem;color:var(--muted);line-height:1.6;margin-bottom:6px}
+.dua-card .dua-source{font-size:0.64rem;color:rgba(201,168,76,0.45);letter-spacing:0.5px}
+.dua-card-teal{--dtop:linear-gradient(90deg,var(--teal2),var(--teal))}
+.dua-card-purple{--dtop:linear-gradient(90deg,var(--purple2),var(--purple))}
+.dua-card-green{--dtop:linear-gradient(90deg,var(--green2),var(--green))}
+.dua-card-rose{--dtop:linear-gradient(90deg,var(--rose2),var(--rose))}
+.dua-card-blue{--dtop:linear-gradient(90deg,var(--blue2),var(--blue))}
+.dua-card-gold{--dtop:linear-gradient(90deg,var(--gold3),var(--gold2))}
+
+/* ── ZIKR / DUA COUNTER ── */
+.counter-grid{display:flex;flex-direction:column;gap:10px}
+.counter-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.counter-left .ci-arabic{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;direction:rtl;color:var(--gold2);line-height:1.8}
+.counter-left .ci-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.75rem;direction:rtl;color:var(--muted);line-height:2;display:block}
+.counter-left .ci-en{font-size:0.72rem;color:var(--muted)}
+.counter-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ci-target{font-size:0.68rem;color:var(--muted)}
+.ci-num{
+  font-family:'Amiri',serif;font-size:1.4rem;
+  min-width:38px;text-align:center;
+  transition:color 0.2s;
+}
+.ci-btn{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid;cursor:pointer;font-size:1.1rem;
+  transition:all 0.15s;font-family:'Amiri',serif;
+}
+.ci-btn:active{transform:scale(0.9)}
+.ci-reset{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem;padding:4px}
+.progress-track{height:4px;background:#0D1520;border-radius:100px;margin-top:8px;width:100%;overflow:hidden}
+.progress-fill{height:100%;border-radius:100px;transition:width 0.3s ease}
+
+/* Color variants for counters */
+.cc-teal .ci-num{color:var(--teal)}
+.cc-teal .ci-btn{background:rgba(45,212,191,0.1);border-color:rgba(45,212,191,0.25);color:var(--teal)}
+.cc-teal .progress-fill{background:linear-gradient(90deg,var(--teal2),var(--teal))}
+.cc-purple .ci-num{color:var(--purple)}
+.cc-purple .ci-btn{background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);color:var(--purple)}
+.cc-purple .progress-fill{background:linear-gradient(90deg,var(--purple2),var(--purple))}
+.cc-gold .ci-num{color:var(--gold)}
+.cc-gold .ci-btn{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);color:var(--gold)}
+.cc-gold .progress-fill{background:linear-gradient(90deg,var(--gold3),var(--gold2))}
+.cc-green .ci-num{color:var(--green)}
+.cc-green .ci-btn{background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.25);color:var(--green)}
+.cc-green .progress-fill{background:linear-gradient(90deg,var(--green2),var(--green))}
+.cc-rose .ci-num{color:var(--rose)}
+.cc-rose .ci-btn{background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.25);color:var(--rose)}
+.cc-rose .progress-fill{background:linear-gradient(90deg,var(--rose2),var(--rose))}
+
+/* ── QURAN TRACKER TAB ── */
+.quran-tracker{padding-bottom:20px}
+.qt-overview{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-bottom:22px;
+}
+@media(max-width:500px){.qt-overview{grid-template-columns:1fr}}
+
+.qt-chart-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.qt-chart-card h3{font-family:'Amiri',serif;font-size:1rem;color:var(--gold2);margin-bottom:14px;text-align:center}
+.qt-chart-card .urdu-sub{font-family:'Noto Nastaliq Urdu',serif;font-size:0.72rem;color:var(--muted);direction:rtl;display:block;text-align:center;margin-top:-10px;margin-bottom:10px}
+
+/* SVG Pie Chart */
+.pie-wrap{position:relative;width:160px;height:160px;flex-shrink:0}
+.pie-wrap svg{transform:rotate(-90deg)}
+.pie-bg{fill:none;stroke:#0D1520;stroke-width:22}
+.pie-read{fill:none;stroke:url(#pieGrad);stroke-width:22;stroke-linecap:butt;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+.pie-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pie-pct-num{font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);line-height:1}
+.pie-pct-lbl{font-size:0.58rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* Clock-style tracker */
+.clock-wrap{position:relative;width:160px;height:160px}
+.clock-wrap svg{width:160px;height:160px}
+
+/* Para grid */
+.para-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
+  margin:16px 0;
+}
+@media(max-width:480px){.para-grid{grid-template-columns:repeat(5,1fr)}}
+.para-cell{
+  aspect-ratio:1;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri',serif;font-size:0.72rem;
+  cursor:pointer;transition:all 0.2s;
+  border:1px solid rgba(255,255,255,0.05);
+  background:var(--card2);color:var(--muted2);
+  user-select:none;
+}
+.para-cell:hover{border-color:rgba(201,168,76,0.3);color:var(--text)}
+.para-cell.read{background:linear-gradient(135deg,var(--teal2),var(--green2));border-color:transparent;color:white}
+.para-cell.reading{background:linear-gradient(135deg,var(--gold3),var(--gold));border-color:transparent;color:white;animation:pulse-cell 2s infinite}
+@keyframes pulse-cell{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.4)}50%{box-shadow:0 0 0 6px rgba(201,168,76,0)}}
+
+/* Ruba/Hizb selector */
+.ruba-selector{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ruba-row{display:flex;gap:6px;align-items:center}
+.ruba-label{font-size:0.72rem;color:var(--muted);width:90px;flex-shrink:0}
+.ruba-btn{
+  flex:1;padding:6px 4px;border-radius:8px;
+  background:var(--card2);border:1px solid rgba(255,255,255,0.05);
+  color:var(--muted);font-size:0.7rem;cursor:pointer;
+  transition:all 0.2s;text-align:center;
+}
+.ruba-btn.active{background:linear-gradient(135deg,var(--gold3),var(--gold));border-color:transparent;color:white}
+.ruba-btn:hover:not(.active){border-color:rgba(201,168,76,0.3);color:var(--text2)}
+
+/* Stats row */
+.qt-stats{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.qt-stat{
+  flex:1;min-width:90px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:12px 14px;text-align:center;
+}
+.qt-stat-num{font-family:'Amiri',serif;font-size:1.5rem;color:var(--teal);display:block}
+.qt-stat-lbl{font-size:0.66rem;color:var(--muted);line-height:1.4}
+.qt-stat-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:0.7rem;direction:rtl;color:var(--muted);display:block;margin-top:2px}
+
+.qt-streak-bar{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:16px 18px;margin-bottom:14px;
+}
+.qt-streak-bar h4{font-family:'Amiri',serif;color:var(--text2);font-size:0.9rem;margin-bottom:10px}
+.streak-days{display:flex;gap:5px;flex-wrap:wrap}
+.streak-day{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-family:'Amiri',serif;
+  border:1px solid rgba(255,255,255,0.05);
+  background:var(--card2);color:var(--muted2);
+}
+.streak-day.read{background:linear-gradient(135deg,var(--teal2),var(--green2));border-color:transparent;color:white}
+.streak-day.today{border-color:var(--gold);color:var(--gold)}
+
+/* ── HISTORY TAB ── */
+.history-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.history-header h2{font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold2)}
+.history-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{background:rgba(201,168,76,0.05);border:1px solid var(--border);border-radius:20px;color:var(--muted);font-family:'Crimson Pro',serif;font-size:0.78rem;padding:5px 13px;cursor:pointer;transition:all 0.2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.1)}
+.clear-history-btn{background:none;border:1px solid rgba(248,113,113,0.2);border-radius:8px;color:rgba(248,113,113,0.5);padding:6px 14px;font-family:'Crimson Pro',serif;font-size:0.78rem;cursor:pointer;transition:all 0.2s}
+.clear-history-btn:hover{border-color:var(--rose);color:var(--rose)}
+.history-empty{text-align:center;padding:50px 20px;color:var(--muted);font-style:italic}
+.history-empty .ei{font-size:2.5rem;margin-bottom:12px;display:block}
+.history-day{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.history-day-header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;user-select:none}
+.history-day-header:hover{background:rgba(201,168,76,0.03)}
+.hdh-left{display:flex;align-items:center;gap:12px}
+.hdh-num{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);min-width:26px;text-align:center;line-height:1}
+.hdh-info{}
+.hdh-title{font-weight:600;font-size:0.88rem;color:var(--text);line-height:1.2}
+.hdh-greg{font-size:0.7rem;color:var(--muted);margin-top:2px}
+.hdh-right{display:flex;align-items:center;gap:10px}
+.hdh-score{font-family:'Amiri',serif;font-size:0.82rem;color:var(--teal)}
+.hdh-bar{width:64px;height:5px;background:#0D1520;border-radius:100px;overflow:hidden}
+.hdh-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--teal2),var(--green))}
+.hdh-chevron{color:var(--muted);font-size:0.7rem;transition:transform 0.3s}
+.history-day.open .hdh-chevron{transform:rotate(180deg)}
+.history-actions{display:none;padding:0 18px 14px;border-top:1px solid rgba(255,255,255,0.04)}
+.history-day.open .history-actions{display:block}
+.ha-summary{display:flex;gap:14px;padding:10px 12px;background:rgba(201,168,76,0.04);border-radius:8px;margin:10px 0;flex-wrap:wrap;font-size:0.76rem;color:var(--muted)}
+.has-val{color:var(--gold);font-family:'Amiri',serif;font-size:0.88rem}
+.ha-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:440px){.ha-grid{grid-template-columns:1fr}}
+.ha-item{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:7px;font-size:0.76rem}
+.ha-item.done{background:rgba(52,211,153,0.05);border:1px solid rgba(52,211,153,0.15);color:var(--green)}
+.ha-item.missed{background:rgba(107,114,128,0.05);border:1px solid rgba(107,114,128,0.1);color:var(--muted);opacity:0.6}
+.ha-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ha-item.done .ha-dot{background:var(--green)}
+.ha-item.missed .ha-dot{background:var(--muted)}
+
+/* ── GUIDE TAB ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:560px){.info-grid{grid-template-columns:1fr}}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.icard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--itop,linear-gradient(90deg,var(--gold3),var(--gold2)))}
+.icard .ic-icon{font-size:1.3rem;margin-bottom:7px}
+.icard h3{font-family:'Amiri',serif;font-size:1rem;margin-bottom:7px;color:var(--text)}
+.icard p,.icard li{font-size:0.8rem;color:var(--muted);line-height:1.65}
+.icard ul{padding-left:14px}
+.icard li{margin-bottom:3px}
+.icard-teal{--itop:linear-gradient(90deg,var(--teal2),var(--teal))}
+.icard-purple{--itop:linear-gradient(90deg,var(--purple2),var(--purple))}
+.icard-green{--itop:linear-gradient(90deg,var(--green2),var(--green))}
+.icard-rose{--itop:linear-gradient(90deg,var(--rose2),var(--rose))}
+.full-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:12px}
+.full-card h3{font-family:'Amiri',serif;font-size:1.05rem;margin-bottom:10px;color:var(--gold2)}
+.full-card p,.full-card li{font-size:0.82rem;color:var(--muted);line-height:1.7}
+.full-card ul{padding-left:16px}
+.full-card li{margin-bottom:5px}
+.full-card .hl{color:var(--gold);font-weight:600}
+.full-card .arabic-inline{font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;color:var(--gold2);direction:rtl;display:block;margin:5px 0;line-height:2}
+.full-card .urdu-inline{font-family:'Noto Nastaliq Urdu',serif;font-size:0.82rem;color:var(--text2);direction:rtl;display:block;margin:3px 0;line-height:2}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(70px);
+  background:linear-gradient(135deg,var(--teal2),var(--teal));
+  color:#fff;padding:10px 22px;border-radius:30px;
+  font-size:0.86rem;font-family:'Crimson Pro',serif;
+  z-index:999;transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;box-shadow:0 4px 20px rgba(45,212,191,0.3);
+  white-space:nowrap;max-width:90vw;text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── WEEKLY CHIP ── */
+.weekly-chip{font-size:0.6rem;background:rgba(251,191,36,0.1);color:var(--amber);border:1px solid rgba(251,191,36,0.2);border-radius:4px;padding:1px 6px;letter-spacing:0.5px;font-weight:600;display:inline-block;margin-left:5px;vertical-align:middle}
+
+@media(max-width:480px){
+  .progress-row{gap:18px}
+  .ring-wrap{width:110px;height:110px}
+  .daily-cards{gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="page">
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <span class="moon-emoji">☪️</span>
+  <div class="main-title-arabic">رمضان کریم</div>
+  <div class="main-title-urdu">رمضان مبارک — خوش آمدید</div>
+  <h1 class="main-title-en">Ramadan Mubarak 1447</h1>
+  <div class="date-badge">
+    <div class="date-item">
+      <span class="date-num" id="hijriDate">10 رمضان</span>
+      <span class="date-lbl">Hijri 1447</span>
+    </div>
+    <div class="date-sep"></div>
+    <div class="date-item">
+      <span class="date-num" id="gregDate">27 Feb 2026</span>
+      <span class="date-lbl">Gregorian</span>
+    </div>
+    <div class="date-sep"></div>
+    <div class="date-item">
+      <span class="date-num" id="dayNum">یوم ۱۰</span>
+      <span class="date-lbl">of Ramadan</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ DAILY VERSE + HADITH ═══ -->
+<div class="daily-cards">
+  <div class="daily-card card-verse">
+    <span class="card-icon">📖</span>
+    <span class="card-label">آیتِ روز — Daily Verse</span>
+    <div id="verse-arabic" class="arabic-text"></div>
+    <div id="verse-urdu" class="urdu-text"></div>
+    <div id="verse-en" class="en-text"></div>
+    <div id="verse-source" class="source"></div>
+    <div id="verse-loading" class="loading-shimmer" style="height:60px"></div>
+  </div>
+  <div class="daily-card card-hadith">
+    <span class="card-icon">🕌</span>
+    <span class="card-label">حدیثِ روز — Daily Hadith</span>
+    <div id="hadith-arabic" class="arabic-text"></div>
+    <div id="hadith-urdu" class="urdu-text"></div>
+    <div id="hadith-en" class="en-text"></div>
+    <div id="hadith-source" class="source"></div>
+    <div id="hadith-loading" class="loading-shimmer" style="height:60px"></div>
+  </div>
+</div>
+
+<!-- ═══ ASHRA DUA BANNER ═══ -->
+<div id="ashra-dua-banner" class="ashra-dua-banner adb-1">
+  <span class="adb-label" id="ashra-dua-label">پہلا عشرہ — رحمت</span>
+  <div class="adb-arabic" id="ashra-dua-arabic">اللَّهُمَّ ارْحَمْنِي يَا أَرْحَمَ الرَّاحِمِينَ</div>
+  <div class="adb-urdu" id="ashra-dua-urdu">اے اللہ! مجھ پر رحم فرما، اے سب سے بڑھ کر رحم کرنے والے</div>
+  <div class="adb-en" id="ashra-dua-en">"O Allah, have mercy on me, O Most Merciful of those who show mercy."</div>
+</div>
+
+<!-- ═══ RAMADAN PROGRESS BAR ═══ -->
+<div class="ramadan-bar">
+  <h3>🌙 سفرِ رمضان — Ramadan Journey — <span id="rDay">10</span>/30</h3>
+  <div class="bar-track">
+    <div class="bar-fill" id="ramadanFill" style="width:0%"></div>
+  </div>
+  <div class="bar-labels"><span>۱ رمضان</span><span>لیلۃ القدر ✨</span><span>۳۰ رمضان</span></div>
+  <div class="ashra-markers">
+    <div class="ashra" id="ashra1">پہلا عشرہ<br>Mercy<br><span class="urdu-small">رحمت</span></div>
+    <div class="ashra" id="ashra2">دوسرا عشرہ<br>Forgiveness<br><span class="urdu-small">مغفرت</span></div>
+    <div class="ashra" id="ashra3">تیسرا عشرہ<br>Liberation<br><span class="urdu-small">نجات</span></div>
+  </div>
+</div>
+
+<!-- ═══ PROGRESS RING ═══ -->
+<div class="progress-row">
+  <div class="ring-wrap">
+    <svg width="130" height="130" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#0D9488"/>
+          <stop offset="50%" style="stop-color:#C9A84C"/>
+          <stop offset="100%" style="stop-color:#F0D080"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="60" cy="60" r="50"/>
+      <circle class="ring-prog" id="ring" cx="60" cy="60" r="50"/>
+    </svg>
+    <div class="ring-center">
+      <span class="ring-pct" id="pct">0%</span>
+      <span class="ring-sub">آج</span>
+    </div>
+  </div>
+  <div class="mini-stats">
+    <div class="mini-stat">
+      <span class="mini-stat-num" id="doneN">0</span>
+      <div class="mini-stat-lbl">Completed</div>
+      <span class="mini-stat-urdu">مکمل</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat-num" id="totalN">12</span>
+      <div class="mini-stat-lbl">Total Acts</div>
+      <span class="mini-stat-urdu">کل اعمال</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat-num" id="streakN">0</span>
+      <div class="mini-stat-lbl">Day Streak 🔥</div>
+      <span class="mini-stat-urdu">مسلسل دن</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat-num" id="daysLeftN">20</span>
+      <div class="mini-stat-lbl">Days Left</div>
+      <span class="mini-stat-urdu">باقی دن</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="goTab('daily',this)">🌤 روزانہ</button>
+  <button class="tab-btn" onclick="goTab('weekly',this)">📅 ہفتہ وار</button>
+  <button class="tab-btn" onclick="goTab('duas',this)">🤲 دعائیں</button>
+  <button class="tab-btn" onclick="goTab('quran',this)">📖 قرآن</button>
+  <button class="tab-btn" onclick="goTab('history',this)">📜 تاریخ</button>
+  <button class="tab-btn" onclick="goTab('guide',this)">📖 رہنما</button>
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: DAILY ACTS
+════════════════════════════════════ -->
+<div id="tab-daily" class="tab-pane active">
+
+  <div class="section-head">
+    <div class="line"></div>
+    <span class="section-icon">🌙</span>
+    <span class="lbl-urdu">سحری سے پہلے</span>
+    <div class="line"></div>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="d1">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">السَّحُور</span>
+        <span class="habit-urdu">سحری کے لیے اٹھیں</span>
+        <div class="habit-name">🍽 Wake up for Suhoor</div>
+        <div class="habit-desc-urdu">نبی ﷺ نے فرمایا: "سحری کھاؤ کیونکہ اس میں برکت ہے" — پانی کا ایک گھونٹ بھی کافی ہے</div>
+      </div>
+      <span class="habit-tag tag-sunnah">سنت</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d2">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صَلَاةُ الْفَجْر</span>
+        <span class="habit-urdu">فجر کی نماز وقت پر ادا کریں</span>
+        <div class="habit-name">🕌 Pray Fajr on time</div>
+        <div class="habit-desc-urdu">سب سے زیادہ ثواب والی نماز — جماعت سے فجر پڑھنا ساری رات عبادت کے برابر ہے</div>
+      </div>
+      <span class="habit-tag tag-salah">نماز</span>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="line"></div>
+    <span class="section-icon">🌅</span>
+    <span class="lbl-urdu">صبح</span>
+    <div class="line"></div>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="d3">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">أَذْكَارُ الصَّبَاح</span>
+        <span class="habit-urdu">صبح کے اذکار (۱۰ منٹ)</span>
+        <div class="habit-name">📿 Morning Adhkar (10 min)</div>
+        <div class="habit-desc-urdu">فجر کے بعد: آیۃ الکرسی، آخری تین سورتیں ۳ بار، اور تسبیح ۳۳ بار ہر ایک</div>
+      </div>
+      <span class="habit-tag tag-zikr">ذکر</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d4">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">تِلَاوَةُ الْقُرْآن</span>
+        <span class="habit-urdu">تلاوت قرآن — روزانہ ایک پارہ</span>
+        <div class="habit-name">📖 Quran Recitation — 1 Para/day</div>
+        <div class="habit-desc-urdu">رمضان میں قرآن مکمل کرنے کے لیے روزانہ ایک پارہ پڑھیں — ہر نماز کے بعد ۴-۵ صفحات</div>
+      </div>
+      <span class="habit-tag tag-quran">قرآن</span>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="line"></div>
+    <span class="section-icon">☀️</span>
+    <span class="lbl-urdu">دن</span>
+    <div class="line"></div>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="d5">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صَلَاةُ الظُّهْر وَالْعَصْر</span>
+        <span class="habit-urdu">ظہر اور عصر وقت پر پڑھیں</span>
+        <div class="habit-name">🕌 Pray Dhuhr & Asr on time</div>
+        <div class="habit-desc-urdu">کام کی وجہ سے نماز میں تاخیر نہ کریں — فون پر یاددہانی لگائیں</div>
+      </div>
+      <span class="habit-tag tag-salah">نماز</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d6">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">حِفْظُ اللِّسَان</span>
+        <span class="habit-urdu">زبان کی حفاظت اور مکمل روزہ</span>
+        <div class="habit-name">🤫 Guard your tongue</div>
+        <div class="habit-desc-urdu">غیبت، چغلی اور فضول باتوں سے بچیں — روزہ صرف کھانے سے نہیں، ہر برائی سے ہے</div>
+      </div>
+      <span class="habit-tag tag-zikr">نفس</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d7">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">الصَّدَقَة</span>
+        <span class="habit-urdu">آج صدقہ دیں (کوئی بھی مقدار)</span>
+        <div class="habit-name">💛 Give Sadaqa today</div>
+        <div class="habit-desc-urdu">رمضان میں ہر نیکی کا ثواب ۷۰ گنا — چھوٹی سی رقم بھی قبول ہے</div>
+      </div>
+      <span class="habit-tag tag-sadaqa">صدقہ</span>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="line"></div>
+    <span class="section-icon">🌆</span>
+    <span class="lbl-urdu">افطار سے پہلے</span>
+    <div class="line"></div>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="d8">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">الدُّعَاء قَبْلَ الإِفْطَار</span>
+        <span class="habit-urdu">افطار سے پہلے دعا — سنہرا لمحہ</span>
+        <div class="habit-name">🤲 Du'a before Iftar</div>
+        <div class="habit-desc-urdu">روزہ دار کی دعا رد نہیں ہوتی — مغرب سے ۱۵-۲۰ منٹ پہلے خلوصِ دل سے مانگیں</div>
+      </div>
+      <span class="habit-tag tag-zikr">دعا</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d9">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">الإِفْطَار عَلَى التَّمْر وَالْمَاء</span>
+        <span class="habit-urdu">کھجور اور پانی سے افطار کریں</span>
+        <div class="habit-name">🌴 Break fast with dates & water</div>
+        <div class="habit-desc-urdu">سنتِ نبوی ﷺ — طاق تعداد میں کھجور اور پانی سے افطار کریں</div>
+      </div>
+      <span class="habit-tag tag-sunnah">سنت</span>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="line"></div>
+    <span class="section-icon">🌌</span>
+    <span class="lbl-urdu">رات</span>
+    <div class="line"></div>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="d10">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صَلَاةُ المَغْرِب وَالْعِشَاء</span>
+        <span class="habit-urdu">مغرب اور عشاء وقت پر پڑھیں</span>
+        <div class="habit-name">🕌 Pray Maghrib & Isha</div>
+        <div class="habit-desc-urdu">رمضان میں ان نمازوں کا خاص ثواب ہے — عشاء کے بعد تراویح ادا کریں</div>
+      </div>
+      <span class="habit-tag tag-salah">نماز</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d11">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صَلَاةُ التَّرَاوِيح</span>
+        <span class="habit-urdu">تراویح کی نماز</span>
+        <div class="habit-name">🌙 Tarawih prayer</div>
+        <div class="habit-desc-urdu">مسجد یا گھر پر تراویح پڑھیں — رمضان کی رات ہزار مہینوں سے بہتر ہے</div>
+      </div>
+      <span class="habit-tag tag-salah">تراویح</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="d12">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">أَذْكَارُ المَسَاء وَمُحَاسَبَةُ النَّفْس</span>
+        <span class="habit-urdu">شام کے اذکار اور محاسبۂ نفس</span>
+        <div class="habit-name">📿 Evening Adhkar + Self-reflection</div>
+        <div class="habit-desc-urdu">سونے سے پہلے شام کے اذکار پڑھیں۔ پھر ۵ منٹ: آج کیا کیا؟ کل کیسے بہتر ہوں؟</div>
+      </div>
+      <span class="habit-tag tag-zikr">ذکر</span>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">↺ آج دوبارہ شروع کریں</button>
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: WEEKLY
+════════════════════════════════════ -->
+<div id="tab-weekly" class="tab-pane">
+  <div class="full-card" style="margin-bottom:14px">
+    <h3>🗓 ہفتہ وار اعمال — Weekly Practices</h3>
+    <p>یہ طاقتور لیکن کم تکراری اعمال ہیں۔ <span class="weekly-chip">ہفتہ وار</span></p>
+  </div>
+  <div class="habit-list">
+    <div class="habit" onclick="toggle(this)" data-id="w1">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صَلَاةُ الجُمُعَة</span>
+        <span class="habit-urdu">جمعہ کی نماز</span>
+        <div class="habit-name">🕌 Jumu'ah Prayer <span class="weekly-chip">جمعہ</span></div>
+        <div class="habit-desc-urdu">مسجد میں جلدی جائیں۔ سورۃ الکہف پڑھیں — دو جمعوں کے درمیان نور ملتا ہے</div>
+      </div>
+      <span class="habit-tag tag-salah">نماز</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="w2">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">صِلَةُ الرَّحِم</span>
+        <span class="habit-urdu">صلہ رحمی — رشتہ داروں سے ملنا</span>
+        <div class="habit-name">❤️ Maintain family ties</div>
+        <div class="habit-desc-urdu">والدین، بہن بھائیوں کو فون کریں — رمضان میں دوہرا ثواب ملتا ہے</div>
+      </div>
+      <span class="habit-tag tag-sunnah">خاندان</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="w3">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">إِطْعَامُ الطَّعَام</span>
+        <span class="habit-urdu">کسی کو افطار کروائیں</span>
+        <div class="habit-name">🍽 Feed someone Iftar</div>
+        <div class="habit-desc-urdu">جو روزہ دار کو افطار کرائے اسے بھی اتنا ہی ثواب ملتا ہے (ترمذی)</div>
+      </div>
+      <span class="habit-tag tag-sadaqa">صدقہ</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="w4">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">مَجْلِسُ الْعِلْم</span>
+        <span class="habit-urdu">اسلامی درس یا لیکچر سنیں</span>
+        <div class="habit-name">📚 Attend Islamic lesson</div>
+        <div class="habit-desc-urdu">یوٹیوب پر ۲۰ منٹ کا درس سنیں — علم دل کا نور ہے</div>
+      </div>
+      <span class="habit-tag tag-quran">علم</span>
+    </div>
+    <div class="habit" onclick="toggle(this)" data-id="w5">
+      <div class="habit-chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="habit-body">
+        <span class="habit-arabic">مُرَاجَعَةُ النَّفْس</span>
+        <span class="habit-urdu">ہفتہ وار روحانی جائزہ</span>
+        <div class="habit-name">📝 Weekly spiritual review</div>
+        <div class="habit-desc-urdu">ہر اتوار: کیا مکمل کیا؟ کہاں کمی رہی؟ آئندہ ہفتے کے ۳ عزائم لکھیں</div>
+      </div>
+      <span class="habit-tag tag-zikr">غور و فکر</span>
+    </div>
+  </div>
+  <button class="reset-btn" onclick="resetWeekly()">↺ ہفتہ وار دوبارہ شروع کریں</button>
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: DUAS & ZIKR
+════════════════════════════════════ -->
+<div id="tab-duas" class="tab-pane">
+
+  <!-- Ashra-specific Duas -->
+  <div id="ashra-duas-section"></div>
+
+  <!-- Morning Duas with Counter -->
+  <div class="dua-section-title">🌅 صبح کی دعائیں — Morning Duas</div>
+
+  <div class="dua-card dua-card-teal">
+    <div class="arabic-text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَق</div>
+    <div class="urdu-text">میں اللہ کے کامل کلمات کی پناہ لیتا ہوں اس کی تمام مخلوق کے شر سے</div>
+    <div class="en-text">"I seek refuge in the perfect words of Allah from the evil of what He has created."</div>
+    <div class="dua-source">صبح ۳ بار — Muslim | Morning ×3</div>
+    <div class="counter-item cc-teal" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div class="counter-left" style="flex:1">
+        <div class="progress-track"><div class="progress-fill" id="pf-m1" style="width:0%;background:linear-gradient(90deg,#0D9488,#2DD4BF)"></div></div>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 3</span>
+        <span class="ci-num cc-teal" id="cn-m1">0</span>
+        <button class="ci-btn" style="background:rgba(45,212,191,0.1);border-color:rgba(45,212,191,0.25);color:#2DD4BF" onclick="countDua('m1',3)">+</button>
+        <button class="ci-reset" onclick="resetDua('m1')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-green">
+    <div class="arabic-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُور</div>
+    <div class="urdu-text">اے اللہ! تیری مدد سے ہم نے صبح کی، تیری مدد سے شام کی، تیری مدد سے جیتے ہیں، تیری مدد سے مریں گے اور تیری طرف لوٹنا ہے</div>
+    <div class="en-text">"O Allah, by You we enter the morning, by You we enter the evening, by You we live and die, and to You is the resurrection."</div>
+    <div class="dua-source">صبح ایک بار — Abu Dawud | Morning ×1</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-m2" style="width:0%;background:linear-gradient(90deg,#059669,#34D399)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 1</span>
+        <span class="ci-num" id="cn-m2" style="color:#34D399">0</span>
+        <button class="ci-btn" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.25);color:#34D399" onclick="countDua('m2',1)">+</button>
+        <button class="ci-reset" onclick="resetDua('m2')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-gold">
+    <div class="arabic-text">أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الْإِخْلَاصِ وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ</div>
+    <div class="urdu-text">ہم نے اسلام کی فطرت پر، اخلاص کے کلمے پر اور اپنے نبی محمد ﷺ کے دین پر صبح کی</div>
+    <div class="en-text">"We have reached morning upon the fitrah of Islam, the word of sincerity and the religion of our Prophet Muhammad ﷺ."</div>
+    <div class="dua-source">صبح ایک بار — Ahmad | Morning ×1</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-m3" style="width:0%;background:linear-gradient(90deg,#8B6820,#F0D080)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 1</span>
+        <span class="ci-num" id="cn-m3" style="color:#C9A84C">0</span>
+        <button class="ci-btn" style="background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);color:#C9A84C" onclick="countDua('m3',1)">+</button>
+        <button class="ci-reset" onclick="resetDua('m3')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evening Duas -->
+  <div class="dua-section-title">🌙 شام کی دعائیں — Evening Duas</div>
+
+  <div class="dua-card dua-card-purple">
+    <div class="arabic-text">اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِير</div>
+    <div class="urdu-text">اے اللہ! تیری مدد سے ہم نے شام کی، تیری مدد سے صبح کریں گے، تیری مدد سے جیتے ہیں، تیری مدد سے مریں گے اور تیرے پاس ہی لوٹنا ہے</div>
+    <div class="en-text">"O Allah, by You we enter the evening, by You we enter the morning, by You we live and die, and to You is the return."</div>
+    <div class="dua-source">شام ایک بار — Abu Dawud | Evening ×1</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-e1" style="width:0%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 1</span>
+        <span class="ci-num" id="cn-e1" style="color:#A78BFA">0</span>
+        <button class="ci-btn" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);color:#A78BFA" onclick="countDua('e1',1)">+</button>
+        <button class="ci-reset" onclick="resetDua('e1')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-blue">
+    <div class="arabic-text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَق</div>
+    <div class="urdu-text">میں اللہ کے کامل کلمات کی پناہ لیتا ہوں اس کی تمام مخلوق کے شر سے</div>
+    <div class="en-text">"I seek refuge in the perfect words of Allah from the evil of what He has created."</div>
+    <div class="dua-source">شام ۳ بار — Muslim | Evening ×3</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-e2" style="width:0%;background:linear-gradient(90deg,#1D4ED8,#60A5FA)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 3</span>
+        <span class="ci-num" id="cn-e2" style="color:#60A5FA">0</span>
+        <button class="ci-btn" style="background:rgba(96,165,250,0.1);border-color:rgba(96,165,250,0.25);color:#60A5FA" onclick="countDua('e2',3)">+</button>
+        <button class="ci-reset" onclick="resetDua('e2')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasbih Counter -->
+  <div class="dua-section-title">📿 تسبیح کاؤنٹر — Tasbeeh Counter</div>
+  <div class="counter-grid">
+    <div class="counter-item cc-purple">
+      <div class="counter-left">
+        <div class="ci-arabic">سُبْحَانَ اللهِ</div>
+        <span class="ci-urdu">اللہ پاک ہے</span>
+        <span class="ci-en">SubhanAllah</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 33</span>
+        <span class="ci-num" id="cn-z1">0</span>
+        <button class="ci-btn cc-purple" onclick="countDua('z1',33)">+</button>
+        <button class="ci-reset" onclick="resetDua('z1')">↺</button>
+      </div>
+    </div>
+    <div class="counter-item cc-gold">
+      <div class="counter-left">
+        <div class="ci-arabic">الْحَمْدُ لِلّه</div>
+        <span class="ci-urdu">تمام تعریفیں اللہ کے لیے</span>
+        <span class="ci-en">Alhamdulillah</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 33</span>
+        <span class="ci-num" id="cn-z2">0</span>
+        <button class="ci-btn cc-gold" onclick="countDua('z2',33)">+</button>
+        <button class="ci-reset" onclick="resetDua('z2')">↺</button>
+      </div>
+    </div>
+    <div class="counter-item cc-teal">
+      <div class="counter-left">
+        <div class="ci-arabic">اللهُ أَكْبَر</div>
+        <span class="ci-urdu">اللہ سب سے بڑا ہے</span>
+        <span class="ci-en">Allahu Akbar</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 34</span>
+        <span class="ci-num" id="cn-z3">0</span>
+        <button class="ci-btn cc-teal" onclick="countDua('z3',34)">+</button>
+        <button class="ci-reset" onclick="resetDua('z3')">↺</button>
+      </div>
+    </div>
+    <div class="counter-item cc-rose">
+      <div class="counter-left">
+        <div class="ci-arabic">لَا إِلَٰهَ إِلَّا اللهُ</div>
+        <span class="ci-urdu">اللہ کے سوا کوئی معبود نہیں</span>
+        <span class="ci-en">La ilaha illallah</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 100</span>
+        <span class="ci-num" id="cn-z4">0</span>
+        <button class="ci-btn cc-rose" onclick="countDua('z4',100)">+</button>
+        <button class="ci-reset" onclick="resetDua('z4')">↺</button>
+      </div>
+    </div>
+    <div class="counter-item cc-green">
+      <div class="counter-left">
+        <div class="ci-arabic">أَسْتَغْفِرُ اللهَ الْعَظِيمَ</div>
+        <span class="ci-urdu">میں اللہ عظیم سے معافی مانگتا ہوں</span>
+        <span class="ci-en">Astaghfirullah al-Azeem</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 100</span>
+        <span class="ci-num" id="cn-z5">0</span>
+        <button class="ci-btn cc-green" onclick="countDua('z5',100)">+</button>
+        <button class="ci-reset" onclick="resetDua('z5')">↺</button>
+      </div>
+    </div>
+    <div class="counter-item cc-teal">
+      <div class="counter-left">
+        <div class="ci-arabic">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</div>
+        <span class="ci-urdu">اللہ کے بغیر نہ طاقت ہے نہ قوت</span>
+        <span class="ci-en">La hawla wala quwwata illabillah</span>
+      </div>
+      <div class="counter-right">
+        <span class="ci-target">/ 33</span>
+        <span class="ci-num" id="cn-z6">0</span>
+        <button class="ci-btn cc-teal" onclick="countDua('z6',33)">+</button>
+        <button class="ci-reset" onclick="resetDua('z6')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Iftar & special duas -->
+  <div class="dua-section-title">🌴 افطار کی دعائیں — Iftar Duas</div>
+
+  <div class="dua-card dua-card-gold">
+    <div class="arabic-text">اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْت</div>
+    <div class="urdu-text">اے اللہ! میں نے تیرے لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر بھروسہ کیا اور تیرے رزق سے افطار کیا</div>
+    <div class="en-text">"O Allah, for You I fasted, in You I believe, upon You I rely, and with Your provision I break my fast."</div>
+    <div class="dua-source">افطار کی دعا — Abu Dawud</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-if1" style="width:0%;background:linear-gradient(90deg,#8B6820,#F0D080)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 1</span>
+        <span class="ci-num" id="cn-if1" style="color:#C9A84C">0</span>
+        <button class="ci-btn" style="background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);color:#C9A84C" onclick="countDua('if1',1)">+</button>
+        <button class="ci-reset" onclick="resetDua('if1')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-rose">
+    <div class="arabic-text">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِن شَاءَ الله</div>
+    <div class="urdu-text">پیاس چلی گئی، رگیں تر ہو گئیں، اور انشاءاللہ اجر ثابت ہو گیا</div>
+    <div class="en-text">"The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills."</div>
+    <div class="dua-source">افطار کے بعد — Abu Dawud</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-if2" style="width:0%;background:linear-gradient(90deg,#BE123C,#F87171)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 1</span>
+        <span class="ci-num" id="cn-if2" style="color:#F87171">0</span>
+        <button class="ci-btn" style="background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.25);color:#F87171" onclick="countDua('if2',1)">+</button>
+        <button class="ci-reset" onclick="resetDua('if2')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Ramadan Duas -->
+  <div class="dua-section-title">🌟 عمومی دعائیں — General Duas</div>
+
+  <div class="dua-card dua-card-purple">
+    <div class="arabic-text">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
+    <div class="urdu-text">اے اللہ! تو معاف کرنے والا ہے، معافی کو پسند کرتا ہے، پس مجھے معاف فرما دے</div>
+    <div class="en-text">"O Allah, You are the Pardoner, You love to pardon, so pardon me."</div>
+    <div class="dua-source">لیلۃ القدر کی دعا — Tirmidhi | آخری ۱۰ راتیں</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-g1" style="width:0%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 10</span>
+        <span class="ci-num" id="cn-g1" style="color:#A78BFA">0</span>
+        <button class="ci-btn" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);color:#A78BFA" onclick="countDua('g1',10)">+</button>
+        <button class="ci-reset" onclick="resetDua('g1')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-teal">
+    <div class="arabic-text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّار</div>
+    <div class="urdu-text">اے ہمارے رب! ہمیں دنیا میں بھلائی دے اور آخرت میں بھی بھلائی دے اور ہمیں آگ کے عذاب سے بچا</div>
+    <div class="en-text">"Our Lord, grant us good in this world and good in the Hereafter, and protect us from the Fire."</div>
+    <div class="dua-source">قرآن ۲:۲۰۱ — نبی ﷺ کی سب سے زیادہ پڑھی جانے والی دعا</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-g2" style="width:0%;background:linear-gradient(90deg,#0D9488,#2DD4BF)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 7</span>
+        <span class="ci-num" id="cn-g2" style="color:#2DD4BF">0</span>
+        <button class="ci-btn" style="background:rgba(45,212,191,0.1);border-color:rgba(45,212,191,0.25);color:#2DD4BF" onclick="countDua('g2',7)">+</button>
+        <button class="ci-reset" onclick="resetDua('g2')">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dua-card dua-card-green">
+    <div class="arabic-text">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيث</div>
+    <div class="urdu-text">اے ہمیشہ زندہ! اے قائم رہنے والے! میں تیری رحمت سے مدد مانگتا ہوں</div>
+    <div class="en-text">"O Ever-Living, O Self-Sustaining — I seek help through Your mercy."</div>
+    <div class="dua-source">جب روزہ مشکل ہو — Tirmidhi | When fasting is hard</div>
+    <div class="counter-item" style="margin-top:12px;background:transparent;border:none;padding:0">
+      <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-g3" style="width:0%;background:linear-gradient(90deg,#059669,#34D399)"></div></div></div>
+      <div class="counter-right">
+        <span class="ci-target">/ 10</span>
+        <span class="ci-num" id="cn-g3" style="color:#34D399">0</span>
+        <button class="ci-btn" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.25);color:#34D399" onclick="countDua('g3',10)">+</button>
+        <button class="ci-reset" onclick="resetDua('g3')">↺</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: QURAN TRACKER
+════════════════════════════════════ -->
+<div id="tab-quran" class="tab-pane">
+  <div class="quran-tracker">
+
+    <div class="qt-stats">
+      <div class="qt-stat">
+        <span class="qt-stat-num" id="qt-para-done">0</span>
+        <div class="qt-stat-lbl">Paras Read</div>
+        <span class="qt-stat-urdu">پارے مکمل</span>
+      </div>
+      <div class="qt-stat">
+        <span class="qt-stat-num" id="qt-pct">0%</span>
+        <div class="qt-stat-lbl">Quran Complete</div>
+        <span class="qt-stat-urdu">قرآن مکمل</span>
+      </div>
+      <div class="qt-stat">
+        <span class="qt-stat-num" id="qt-remaining">30</span>
+        <div class="qt-stat-lbl">Paras Left</div>
+        <span class="qt-stat-urdu">باقی پارے</span>
+      </div>
+    </div>
+
+    <!-- Pie Chart + Progress Clock side by side -->
+    <div class="qt-overview">
+      <!-- Pie Chart -->
+      <div class="qt-chart-card">
+        <h3>📊 قرآن کا چارٹ</h3>
+        <span class="urdu-sub">کتنا پڑھا، کتنا باقی</span>
+        <div class="pie-wrap">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="pieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#0D9488"/>
+                <stop offset="100%" style="stop-color:#34D399"/>
+              </linearGradient>
+            </defs>
+            <circle class="pie-bg" cx="80" cy="80" r="60" transform="rotate(-90 80 80)"/>
+            <circle class="pie-read" id="pieArc" cx="80" cy="80" r="60"/>
+          </svg>
+          <div class="pie-center">
+            <span class="pie-pct-num" id="pie-pct-num">0%</span>
+            <span class="pie-pct-lbl">مکمل</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:10px;font-size:0.72rem">
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#0D9488,#34D399)"></div><span style="color:var(--muted)">مکمل</span></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#0D1520"></div><span style="color:var(--muted)">باقی</span></div>
+        </div>
+      </div>
+
+      <!-- Clock-style Progress -->
+      <div class="qt-chart-card">
+        <h3>🕐 کلاک چارٹ</h3>
+        <span class="urdu-sub">۳۰ پاروں کی گھڑی</span>
+        <div class="clock-wrap" id="clock-container">
+          <svg viewBox="0 0 160 160" id="clockSvg">
+            <!-- Background circle -->
+            <circle cx="80" cy="80" r="70" fill="none" stroke="#0D1520" stroke-width="2"/>
+            <!-- Para segments will be drawn by JS -->
+            <g id="clockSegments"></g>
+            <!-- Center -->
+            <circle cx="80" cy="80" r="30" fill="#0F1929"/>
+            <text x="80" y="76" text-anchor="middle" fill="#C9A84C" font-family="Amiri" font-size="16" dy="4" id="clock-center-text">0/30</text>
+            <text x="80" y="94" text-anchor="middle" fill="#5A6373" font-family="sans-serif" font-size="7">پارے</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Para Grid -->
+    <div class="full-card" style="margin-bottom:14px">
+      <h3>📋 پاروں کا ریکارڈ — Para-by-Para Tracker</h3>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px">🟢 = مکمل &nbsp;|&nbsp; 🟡 = ابھی پڑھ رہے ہیں &nbsp;|&nbsp; ⬛ = باقی ہے</p>
+      <div class="para-grid" id="paraGrid"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border2)">
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px">موجودہ پارے کا حصہ — Current Para Progress:</div>
+        <div class="ruba-selector" id="rubaSelector">
+          <div class="ruba-row">
+            <span class="ruba-label" style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl">ربع (۱/۴)</span>
+            <button class="ruba-btn" onclick="setRuba(1)" id="rb1">پہلا ربع</button>
+            <button class="ruba-btn" onclick="setRuba(2)" id="rb2">دوسرا ربع</button>
+            <button class="ruba-btn" onclick="setRuba(3)" id="rb3">تیسرا ربع</button>
+            <button class="ruba-btn active" onclick="setRuba(4)" id="rb4">چوتھا ربع ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading streak -->
+    <div class="qt-streak-bar">
+      <h4>🔥 تلاوت کا سلسلہ — Recitation Streak (Last 14 Days)</h4>
+      <div class="streak-days" id="streakDays"></div>
+    </div>
+
+    <!-- Notes -->
+    <div class="full-card">
+      <h3>📝 تلاوت کا نوٹ — Recitation Note</h3>
+      <textarea id="quranNote" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px;font-family:'Noto Nastaliq Urdu',serif;font-size:0.85rem;resize:vertical;min-height:70px;direction:rtl;line-height:2;outline:none" placeholder="آج کی تلاوت کا نوٹ..."></textarea>
+      <button onclick="saveQuranNote()" style="margin-top:8px;background:rgba(201,168,76,0.1);border:1px solid var(--border);border-radius:8px;color:var(--gold);padding:7px 16px;font-family:'Crimson Pro',serif;font-size:0.82rem;cursor:pointer">محفوظ کریں</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: HISTORY
+════════════════════════════════════ -->
+<div id="tab-history" class="tab-pane">
+  <div class="history-header">
+    <h2>📜 تاریخِ اعمال — Action History</h2>
+    <button class="clear-history-btn" onclick="clearHistory()">🗑 سب مٹائیں</button>
+  </div>
+  <div class="history-filter">
+    <button class="filter-btn active" onclick="filterHistory('all',this)">تمام دن</button>
+    <button class="filter-btn" onclick="filterHistory('full',this)">✅ مکمل دن</button>
+    <button class="filter-btn" onclick="filterHistory('partial',this)">⚡ جزوی</button>
+  </div>
+  <div id="history-list"></div>
+</div>
+
+<!-- ════════════════════════════════════
+     TAB: GUIDE
+════════════════════════════════════ -->
+<div id="tab-guide" class="tab-pane">
+  <div class="info-grid">
+    <div class="icard" style="--itop:linear-gradient(90deg,var(--gold3),var(--gold2))">
+      <div class="ic-icon">🌙</div>
+      <h3>تین عشرے — 3 Ashras</h3>
+      <ul>
+        <li><strong>پہلے ۱۰ دن:</strong> رحمت — کثرت سے رحم مانگیں</li>
+        <li><strong>۱۱-۲۰ دن:</strong> مغفرت — استغفار بڑھائیں</li>
+        <li><strong>۲۱-۳۰ دن:</strong> جہنم سے نجات — عبادت میں اضافہ</li>
+      </ul>
+    </div>
+    <div class="icard icard-teal">
+      <div class="ic-icon">⭐</div>
+      <h3>لیلۃ القدر</h3>
+      <p>آخری ۱۰ طاق راتیں (۲۱، ۲۳، ۲۵، ۲۷، ۲۹) ہزار مہینوں سے بہتر ہیں — ان میں جاگ کر عبادت کریں</p>
+    </div>
+    <div class="icard icard-green">
+      <div class="ic-icon">💚</div>
+      <h3>رمضان کیوں بدلتا ہے</h3>
+      <p>روزہ نفس کو تربیت دیتا ہے۔ ۳۰ دن میں جو نظم و ضبط بنائیں وہ آپ کی زندگی کا حصہ بن جاتا ہے</p>
+    </div>
+    <div class="icard icard-purple">
+      <div class="ic-icon">📱</div>
+      <h3>مفید ایپس — Apps</h3>
+      <ul>
+        <li><strong>Muslim Pro</strong> — نماز کے اوقات، قرآن</li>
+        <li><strong>Tarteel AI</strong> — تلاوت کی اصلاح</li>
+        <li><strong>Athan</strong> — اذان کی یاددہانی</li>
+        <li><strong>Quran.com</strong> — اردو ترجمہ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="full-card">
+    <h3>🌟 چھوٹے مگر مستقل اعمال</h3>
+    <p style="margin-bottom:8px">نبی ﷺ نے فرمایا: <em style="color:var(--gold)">"اللہ کو سب سے محبوب وہ عمل ہے جو مستقل ہو، خواہ تھوڑا ہو۔"</em> (بخاری)</p>
+    <ul style="margin-top:8px">
+      <li>پانچوں نمازیں <span class="hl">وقت پر، ہر روز</span></li>
+      <li>قرآن کا <span class="hl">ایک صفحہ</span> روزانہ</li>
+      <li>ہر نماز کے بعد <span class="hl">۳۳ بار</span> تسبیح</li>
+      <li><span class="hl">کوئی بھی مقدار</span> صدقہ ہر روز</li>
+      <li>افطار سے پہلے <span class="hl">خلوصِ دل سے دعا</span></li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<div class="toast" id="toast">✅ بارک اللہ فیک</div>
+
+<script>
+// ═══ STARS ═══
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=Math.random()*2.2+0.4;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*5}s;--delay:${-Math.random()*6}s;--min:${0.04+Math.random()*0.08};--max:${0.3+Math.random()*0.7}`;
+    c.appendChild(s);
+  }
+})();
+
+// ═══ RAMADAN DATE LOGIC ═══
+// Ramadan 1447 started Feb 18, 2026 = Day 1
+// Feb 27 = Day 10 ✓ | Day increases by 1 each subsequent day
+const RAMADAN_START = new Date(2026,1,18); // Feb 18 2026
+
+function getRamadanDay(date){
+  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const s=new Date(RAMADAN_START.getFullYear(),RAMADAN_START.getMonth(),RAMADAN_START.getDate());
+  return Math.max(1,Math.min(30,Math.floor((d-s)/(864e5))+1));
+}
+
+const TODAY = new Date();
+const TODAY_STR = TODAY.toDateString();
+const RAMADAN_DAY = getRamadanDay(TODAY);
+
+function setDates(){
+  const day = RAMADAN_DAY;
+  const urduNums=['','۱','۲','۳','۴','۵','۶','۷','۸','۹','۱۰','۱۱','۱۲','۱۳','۱۴','۱۵','۱۶','۱۷','۱۸','۱۹','۲۰','۲۱','۲۲','۲۳','۲۴','۲۵','۲۶','۲۷','۲۸','۲۹','۳۰'];
+  document.getElementById('hijriDate').textContent = urduNums[day]+' رمضان';
+  document.getElementById('gregDate').textContent = TODAY.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('dayNum').textContent = 'یوم '+urduNums[day];
+  document.getElementById('rDay').textContent = day;
+  document.getElementById('daysLeftN').textContent = 30-day;
+  document.getElementById('ramadanFill').style.width = (day/30*100)+'%';
+  // Ashra markers
+  ['ashra1','ashra2','ashra3'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  if(day<=10) document.getElementById('ashra1').classList.add('active');
+  else if(day<=20) document.getElementById('ashra2').classList.add('active');
+  else document.getElementById('ashra3').classList.add('active');
+  // Ashra dua banner
+  setAshraDua(day);
+}
+
+function setAshraDua(day){
+  const banner=document.getElementById('ashra-dua-banner');
+  const label=document.getElementById('ashra-dua-label');
+  const arabic=document.getElementById('ashra-dua-arabic');
+  const urdu=document.getElementById('ashra-dua-urdu');
+  const en=document.getElementById('ashra-dua-en');
+  banner.className='ashra-dua-banner';
+  if(day<=10){
+    banner.classList.add('adb-1');
+    label.textContent='پہلا عشرہ — رحمت (۱-۱۰)';
+    arabic.textContent='اللَّهُمَّ ارْحَمْنِي يَا أَرْحَمَ الرَّاحِمِينَ';
+    urdu.textContent='اے اللہ! مجھ پر رحم فرما، اے سب سے بڑھ کر رحم کرنے والے';
+    en.textContent='"O Allah, have mercy on me, O Most Merciful of those who show mercy."';
+  } else if(day<=20){
+    banner.classList.add('adb-2');
+    label.textContent='دوسرا عشرہ — مغفرت (۱۱-۲۰)';
+    arabic.textContent='اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي كُلَّهَا، سِرَّهَا وَعَلَانِيَتَهَا، أَوَّلَهَا وَآخِرَهَا';
+    urdu.textContent='اے اللہ! میرے تمام گناہ بخش دے، پوشیدہ اور ظاہر، پہلے اور آخری';
+    en.textContent='"O Allah, forgive all my sins — the hidden and the apparent, the first and the last."';
+  } else {
+    banner.classList.add('adb-3');
+    label.textContent='تیسرا عشرہ — جہنم سے نجات (۲۱-۳۰)';
+    arabic.textContent='اللَّهُمَّ أَجِرْنِي مِنَ النَّار، وَأَدْخِلْنِي الجَنَّةَ بِرَحْمَتِكَ يَا عَزِيزُ يَا غَفَّار';
+    urdu.textContent='اے اللہ! مجھے آگ سے بچا اور اپنی رحمت سے جنت میں داخل فرما، اے عزیز، اے غفار';
+    en.textContent='"O Allah, save me from the Fire, and admit me to Paradise by Your mercy, O Mighty, O Forgiving."';
+  }
+}
+
+function renderAshraDuas(day){
+  const sec=document.getElementById('ashra-duas-section');
+  let html='';
+  if(day<=10){
+    html=`<div class="dua-section-title" style="color:var(--teal)">🌊 پہلے عشرے کی دعائیں — 1st Ashra (Mercy) رحمت</div>
+    <div class="dua-card dua-card-teal">
+      <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ رَحْمَةً مِنْ عِنْدِكَ تَهْدِي بِهَا قَلْبِي</div>
+      <div class="urdu-text">اے اللہ! میں تجھ سے تیری طرف سے رحمت مانگتا ہوں جس سے تو میرا دل سیدھا کرے</div>
+      <div class="en-text">"O Allah, I ask You for mercy from You by which You will guide my heart."</div>
+      <div class="dua-source">پہلا عشرہ — رحمت کی دعا</div>
+    </div>
+    <div class="dua-card dua-card-green">
+      <div class="arabic-text">اللَّهُمَّ رَبَّنَا آتِنَا مِنْ لَدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا</div>
+      <div class="urdu-text">اے اللہ! ہمارے رب! ہمیں اپنے پاس سے رحمت عطا فرما اور ہمارے کام میں بھلائی کا راستہ دکھا</div>
+      <div class="en-text">"O Allah, our Lord, grant us mercy from Yourself and facilitate for us our affair in the right way."</div>
+      <div class="dua-source">قرآن ۱۸:۱۰ — پہلا عشرہ</div>
+    </div>`;
+  } else if(day<=20){
+    html=`<div class="dua-section-title" style="color:var(--purple)">💜 دوسرے عشرے کی دعائیں — 2nd Ashra (Forgiveness) مغفرت</div>
+    <div class="dua-card dua-card-purple">
+      <div class="arabic-text">رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيم</div>
+      <div class="urdu-text">اے میرے رب! مجھے بخش دے اور میری توبہ قبول فرما، بیشک تو ہی توبہ قبول کرنے والا مہربان ہے</div>
+      <div class="en-text">"My Lord, forgive me and accept my repentance. Indeed, You are the Accepting of repentance, the Merciful."</div>
+      <div class="dua-source">نبی ﷺ اس دعا کو ۱۰۰ بار پڑھتے تھے — Bukhari</div>
+      <div class="counter-item" style="margin-top:10px;background:transparent;border:none;padding:0">
+        <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-a2a" style="width:0%;background:linear-gradient(90deg,#7C3AED,#A78BFA)"></div></div></div>
+        <div class="counter-right"><span class="ci-target">/ 100</span><span class="ci-num" id="cn-a2a" style="color:#A78BFA">0</span><button class="ci-btn" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);color:#A78BFA" onclick="countDua('a2a',100)">+</button><button class="ci-reset" onclick="resetDua('a2a')">↺</button></div>
+      </div>
+    </div>
+    <div class="dua-card dua-card-blue">
+      <div class="arabic-text">اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي كُلِّهِ</div>
+      <div class="urdu-text">اے اللہ! میری غلطیاں، میری نادانیاں اور اپنے ہر معاملے میں میری حد سے تجاوز کو بخش دے</div>
+      <div class="en-text">"O Allah, forgive my errors, my ignorance, and my excess in all my affairs."</div>
+      <div class="dua-source">Bukhari & Muslim — دوسرا عشرہ</div>
+    </div>`;
+  } else {
+    html=`<div class="dua-section-title" style="color:var(--rose)">🔥 تیسرے عشرے کی دعائیں — 3rd Ashra (Liberation) نجات</div>
+    <div class="dua-card dua-card-rose">
+      <div class="arabic-text">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِك</div>
+      <div class="urdu-text">اے اللہ! اپنے ذکر، اپنے شکر اور اچھی طرح عبادت کرنے میں میری مدد فرما</div>
+      <div class="en-text">"O Allah, help me in Your remembrance, Your gratitude, and in worshiping You well."</div>
+      <div class="dua-source">Abu Dawud — تیسرا عشرہ | After every Salah</div>
+    </div>
+    <div class="dua-card" style="--dtop:linear-gradient(90deg,#BE123C,#F87171)">
+      <div class="arabic-text">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
+      <div class="urdu-text">اے اللہ! تو معاف کرنے والا ہے، معافی کو پسند کرتا ہے، پس مجھے معاف فرما دے</div>
+      <div class="en-text">"O Allah, You are the Pardoner, You love to pardon, so pardon me."</div>
+      <div class="dua-source">لیلۃ القدر کی دعا — Tirmidhi | آخری ۱۰ راتوں کی خاص دعا</div>
+      <div class="counter-item" style="margin-top:10px;background:transparent;border:none;padding:0">
+        <div style="flex:1"><div class="progress-track"><div class="progress-fill" id="pf-a3a" style="width:0%;background:linear-gradient(90deg,#BE123C,#F87171)"></div></div></div>
+        <div class="counter-right"><span class="ci-target">/ 100</span><span class="ci-num" id="cn-a3a" style="color:#F87171">0</span><button class="ci-btn" style="background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.25);color:#F87171" onclick="countDua('a3a',100)">+</button><button class="ci-reset" onclick="resetDua('a3a')">↺</button></div>
+      </div>
+    </div>`;
+  }
+  sec.innerHTML=html;
+}
+setDates();
+
+// ═══ DAILY VERSE & HADITH ═══
+// Curated set of Ramadan-appropriate verses and hadiths
+const VERSES = [
+  {ar:'شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ',ur:'رمضان وہ مہینہ ہے جس میں قرآن نازل کیا گیا، لوگوں کے لیے ہدایت',en:'Ramadan is the month in which the Quran was revealed, as guidance for mankind.',src:'القرآن ۲:۱۸۵'},
+  {ar:'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ',ur:'اور جب میرے بندے میرے بارے میں سوال کریں تو میں قریب ہوں',en:'And when My servants ask about Me — indeed I am near.',src:'القرآن ۲:۱۸۶'},
+  {ar:'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ',ur:'بیشک اللہ صبر کرنے والوں کے ساتھ ہے',en:'Indeed, Allah is with the patient.',src:'القرآن ۲:۱۵۳'},
+  {ar:'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا',ur:'اور جو اللہ سے ڈرے، اللہ اس کے لیے راستہ نکال دیتا ہے',en:'And whoever fears Allah — He will make for him a way out.',src:'القرآن ۶۵:۲'},
+  {ar:'رَبِّ زِدْنِي عِلْمًا',ur:'اے میرے رب! میرے علم میں اضافہ فرما',en:'"My Lord, increase me in knowledge."',src:'القرآن ۲۰:۱۱۴'},
+  {ar:'وَاذْكُر رَّبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَار',ur:'اور اپنے رب کو بکثرت یاد کرو اور صبح و شام اس کی تسبیح کرو',en:'Remember your Lord often and exalt Him morning and evening.',src:'القرآن ۳:۴۱'},
+  {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',ur:'پس مجھے یاد کرو، میں تمہیں یاد کروں گا، اور میرا شکر کرو اور ناشکری مت کرو',en:'Remember Me; I will remember you. Be grateful to Me and do not deny Me.',src:'القرآن ۲:۱۵۲'},
+];
+
+const HADITHS = [
+  {ar:'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ',ur:'جو رمضان کا روزہ ایمان اور ثواب کی نیت سے رکھے، اس کے پچھلے سب گناہ معاف کر دیے جاتے ہیں',en:'Whoever fasts Ramadan with faith and expecting reward, his previous sins will be forgiven.',src:'صحیح بخاری'},
+  {ar:'كُلُّ عَمَلِ ابْنِ آدَمَ يُضَاعَفُ، الحَسَنَةُ عَشْرُ أَمْثَالِهَا إِلَى سَبْعِمِائَةِ ضِعْفٍ، قَالَ اللَّهُ: إِلَّا الصَّوْمَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ',ur:'ابن آدم کا ہر عمل ضرب پاتا ہے مگر روزہ میرے لیے ہے اور میں خود اس کی جزا دوں گا',en:'"Every deed of the son of Adam is multiplied... except fasting — it is for Me, and I will reward it."',src:'صحیح بخاری'},
+  {ar:'أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',ur:'اللہ کو سب سے محبوب وہ عمل ہے جو مستقل ہو خواہ تھوڑا ہو',en:'"The most beloved deeds to Allah are the most consistent ones, even if they are small."',src:'صحیح بخاری'},
+  {ar:'إِذَا دَخَلَ رَمَضَانُ، فُتِّحَتْ أَبْوَابُ الجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ، وَسُلْسِلَتِ الشَّيَاطِينُ',ur:'جب رمضان آتا ہے جنت کے دروازے کھول دیے جاتے ہیں، جہنم کے بند کر دیے جاتے ہیں اور شیاطین جکڑ دیے جاتے ہیں',en:'"When Ramadan enters, the gates of Paradise are opened, the gates of Hellfire are closed, and the devils are chained."',src:'صحیح بخاری'},
+  {ar:'مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا، غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ',ur:'جو رمضان میں ایمان اور ثواب کی نیت سے رات کی نماز پڑھے اس کے پچھلے گناہ معاف ہو جاتے ہیں',en:'"Whoever prays at night in Ramadan with faith and expecting reward, his previous sins will be forgiven."',src:'صحیح بخاری'},
+  {ar:'ثَلَاثَةٌ لَا تُرَدُّ دَعْوَتُهُمْ: الإِمَامُ العَادِلُ، وَالصَّائِمُ حَتَّى يُفْطِرَ، وَدَعْوَةُ المَظْلُومِ',ur:'تین لوگوں کی دعا رد نہیں ہوتی: عادل امام، روزہ دار افطار تک، اور مظلوم',en:'"Three supplications are not rejected: the just ruler, the fasting person until they break fast, and the oppressed."',src:'ترمذی'},
+  {ar:'إِنَّ فِي الجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ',ur:'جنت میں ایک دروازہ ہے جسے ریّان کہتے ہیں — صرف روزہ دار اس سے داخل ہوں گے',en:'"In Paradise there is a gate called al-Rayyan through which only those who fasted will enter."',src:'صحیح بخاری'},
+];
+
+function loadDailyContent(){
+  // Use day of year as seed for consistent daily rotation
+  const dayOfYear = Math.floor((TODAY - new Date(TODAY.getFullYear(),0,0))/(864e5));
+  const verse = VERSES[dayOfYear % VERSES.length];
+  const hadith = HADITHS[dayOfYear % HADITHS.length];
+
+  // Show verse
+  document.getElementById('verse-loading').style.display='none';
+  document.getElementById('verse-arabic').textContent=verse.ar;
+  document.getElementById('verse-urdu').textContent=verse.ur;
+  document.getElementById('verse-en').textContent=verse.en;
+  document.getElementById('verse-source').textContent=verse.src;
+
+  // Show hadith
+  document.getElementById('hadith-loading').style.display='none';
+  document.getElementById('hadith-arabic').textContent=hadith.ar;
+  document.getElementById('hadith-urdu').textContent=hadith.ur;
+  document.getElementById('hadith-en').textContent=hadith.en;
+  document.getElementById('hadith-source').textContent=hadith.src;
+}
+// Slight delay to simulate loading feel
+setTimeout(loadDailyContent, 700);
+
+// ═══ HABIT STATE ═══
+const KEY_D='rm_daily_'+TODAY_STR;
+const KEY_W='rm_weekly_'+getWeekStr();
+const KEY_S='rm_streak';
+const KEY_L='rm_last';
+const KEY_HIST='rm_history';
+
+function getWeekStr(){
+  const d=new Date();const s=new Date(d);s.setDate(d.getDate()-d.getDay());return s.toDateString();
+}
+
+const HABIT_LABELS={
+  d1:'🍽 سحری',d2:'🕌 فجر',d3:'📿 صبح اذکار',d4:'📖 تلاوت',
+  d5:'🕌 ظہر و عصر',d6:'🤫 زبان کی حفاظت',d7:'💛 صدقہ',
+  d8:'🤲 افطار دعا',d9:'🌴 کھجور سے افطار',
+  d10:'🕌 مغرب و عشاء',d11:'🌙 تراویح',d12:'📿 شام اذکار',
+  w1:'🕌 جمعہ',w2:'❤️ صلہ رحمی',w3:'🍽 افطار کروانا',w4:'📚 اسلامی درس',w5:'📝 ہفتہ وار جائزہ'
+};
+
+function loadState(){
+  const daily=JSON.parse(localStorage.getItem(KEY_D)||'[]');
+  const weekly=JSON.parse(localStorage.getItem(KEY_W)||'[]');
+  daily.forEach(id=>{const e=document.querySelector(`[data-id="${id}"]`);if(e)e.classList.add('done')});
+  weekly.forEach(id=>{const e=document.querySelector(`[data-id="${id}"]`);if(e)e.classList.add('done')});
+  updateProgress();
+  document.getElementById('streakN').textContent=localStorage.getItem(KEY_S)||'0';
+}
+
+function toggle(el){
+  el.classList.toggle('done');saveState();updateProgress();
+  if(el.classList.contains('done'))showToast('✅ بارک اللہ فیک!');
+}
+
+function saveState(){
+  const done=[...document.querySelectorAll('#tab-daily .habit.done')].map(e=>e.dataset.id);
+  const weekly=[...document.querySelectorAll('#tab-weekly .habit.done')].map(e=>e.dataset.id);
+  localStorage.setItem(KEY_D,JSON.stringify(done));
+  localStorage.setItem(KEY_W,JSON.stringify(weekly));
+  const last=localStorage.getItem(KEY_L);
+  const yest=new Date(TODAY);yest.setDate(yest.getDate()-1);
+  let st=parseInt(localStorage.getItem(KEY_S)||'0');
+  if(last===yest.toDateString())st++;
+  else if(last!==TODAY_STR)st=done.length>0?1:0;
+  localStorage.setItem(KEY_S,st);localStorage.setItem(KEY_L,TODAY_STR);
+  document.getElementById('streakN').textContent=st;
+  saveHistory(done);
+}
+
+function updateProgress(){
+  const total=document.querySelectorAll('#tab-daily .habit').length;
+  const done=document.querySelectorAll('#tab-daily .habit.done').length;
+  const p=Math.round((done/total)*100);
+  document.getElementById('ring').style.strokeDashoffset=316-(p/100)*316;
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('doneN').textContent=done;
+  document.getElementById('totalN').textContent=total;
+}
+
+function resetAll(){
+  document.querySelectorAll('#tab-daily .habit').forEach(e=>e.classList.remove('done'));
+  localStorage.removeItem(KEY_D);
+  const hist=JSON.parse(localStorage.getItem(KEY_HIST)||'{}');
+  delete hist[TODAY_STR];localStorage.setItem(KEY_HIST,JSON.stringify(hist));
+  updateProgress();
+}
+function resetWeekly(){
+  document.querySelectorAll('#tab-weekly .habit').forEach(e=>e.classList.remove('done'));
+  localStorage.removeItem(KEY_W);
+}
+
+// ═══ DUA COUNTERS ═══
+const duaCounts={};
+function countDua(id,target){
+  duaCounts[id]=(duaCounts[id]||0)+1;
+  const el=document.getElementById('cn-'+id);if(el)el.textContent=duaCounts[id];
+  const pf=document.getElementById('pf-'+id);
+  if(pf)pf.style.width=Math.min(100,(duaCounts[id]/target*100))+'%';
+  if(duaCounts[id]>=target){
+    showToast('🌟 '+target+' مکمل! سبحان اللہ!');
+    setTimeout(()=>{duaCounts[id]=0;if(el)el.textContent=0;if(pf)pf.style.width='0%';},1500);
+  }
+}
+function resetDua(id){
+  duaCounts[id]=0;
+  const el=document.getElementById('cn-'+id);if(el)el.textContent=0;
+  const pf=document.getElementById('pf-'+id);if(pf)pf.style.width='0%';
+}
+
+// ═══ QURAN TRACKER ═══
+const KEY_QT='rm_quran_tracker';
+let qtData = JSON.parse(localStorage.getItem(KEY_QT)||'{"readParas":[],"currentPara":1,"currentRuba":4,"notes":"","streak":{}}');
+
+function saveQt(){localStorage.setItem(KEY_QT,JSON.stringify(qtData));}
+
+function renderParaGrid(){
+  const grid=document.getElementById('paraGrid');
+  grid.innerHTML='';
+  for(let i=1;i<=30;i++){
+    const cell=document.createElement('div');
+    cell.className='para-cell';
+    cell.textContent=i;
+    if(qtData.readParas.includes(i))cell.classList.add('read');
+    else if(i===qtData.currentPara)cell.classList.add('reading');
+    cell.title=`پارہ ${i}`;
+    cell.onclick=()=>togglePara(i);
+    grid.appendChild(cell);
+  }
+  updateRubaBtns();
+  updateQtStats();
+  renderClockChart();
+  updatePieChart();
+  renderStreakDays();
+}
+
+function togglePara(n){
+  if(qtData.readParas.includes(n)){
+    qtData.readParas=qtData.readParas.filter(x=>x!==n);
+    if(qtData.currentPara<n)qtData.currentPara=n;
+  } else {
+    qtData.readParas.push(n);
+    qtData.readParas.sort((a,b)=>a-b);
+    // Move currentPara to next unread
+    const maxRead=Math.max(...qtData.readParas);
+    if(qtData.currentPara<=maxRead)qtData.currentPara=Math.min(30,maxRead+1);
+  }
+  // Track today's reading
+  qtData.streak[TODAY_STR]=true;
+  saveQt();renderParaGrid();
+}
+
+function setRuba(n){
+  qtData.currentRuba=n;saveQt();updateRubaBtns();
+}
+function updateRubaBtns(){
+  for(let i=1;i<=4;i++){
+    const btn=document.getElementById('rb'+i);
+    if(btn){btn.className='ruba-btn'+(i===qtData.currentRuba?' active':'')}
+  }
+}
+
+function updateQtStats(){
+  const done=qtData.readParas.length;
+  const pct=Math.round(done/30*100);
+  document.getElementById('qt-para-done').textContent=done;
+  document.getElementById('qt-pct').textContent=pct+'%';
+  document.getElementById('qt-remaining').textContent=30-done;
+}
+
+function updatePieChart(){
+  const done=qtData.readParas.length;
+  // Add current para partial
+  const partial=qtData.currentRuba/4;
+  const total=Math.min(30,done+(qtData.readParas.includes(qtData.currentPara)?0:partial));
+  const pct=total/30;
+  const circ=502; // 2*pi*80 ≈ 502
+  const offset=circ-(pct*circ);
+  document.getElementById('pieArc').style.strokeDashoffset=offset;
+  document.getElementById('pie-pct-num').textContent=Math.round(pct*100)+'%';
+}
+
+function renderClockChart(){
+  const seg=document.getElementById('clockSegments');
+  seg.innerHTML='';
+  const cx=80,cy=80,r=60,total=30;
+  const segAngle=360/total;
+  const gap=2;
+  for(let i=0;i<total;i++){
+    const startDeg=i*segAngle-90+gap/2;
+    const endDeg=(i+1)*segAngle-90-gap/2;
+    const startRad=startDeg*Math.PI/180;
+    const endRad=endDeg*Math.PI/180;
+    const x1=cx+r*Math.cos(startRad),y1=cy+r*Math.sin(startRad);
+    const x2=cx+r*Math.cos(endRad),y2=cy+r*Math.sin(endRad);
+    const innerR=40;
+    const xi1=cx+innerR*Math.cos(startRad),yi1=cy+innerR*Math.sin(startRad);
+    const xi2=cx+innerR*Math.cos(endRad),yi2=cy+innerR*Math.sin(endRad);
+    const para=i+1;
+    const isRead=qtData.readParas.includes(para);
+    const isCurrent=para===qtData.currentPara&&!isRead;
+    let fill='#0D1520';
+    if(isRead)fill='url(#pieGrad)';
+    else if(isCurrent)fill='#8B6820';
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} L ${xi2} ${yi2} A ${innerR} ${innerR} 0 0 0 ${xi1} ${yi1} Z`);
+    path.setAttribute('fill',fill);
+    path.setAttribute('opacity','0.9');
+    seg.appendChild(path);
+    // Para number (show every 5)
+    if(para%5===0||para===1){
+      const midDeg=(startDeg+endDeg)/2;const midRad=midDeg*Math.PI/180;
+      const lr=r+10;
+      const tx=cx+lr*Math.cos(midRad),ty=cy+lr*Math.sin(midRad);
+      const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+      txt.setAttribute('x',tx);txt.setAttribute('y',ty);
+      txt.setAttribute('text-anchor','middle');txt.setAttribute('dominant-baseline','middle');
+      txt.setAttribute('fill','#5A6373');txt.setAttribute('font-size','7');
+      txt.textContent=para;
+      seg.appendChild(txt);
+    }
+  }
+  document.getElementById('clock-center-text').textContent=qtData.readParas.length+'/30';
+}
+
+function renderStreakDays(){
+  const container=document.getElementById('streakDays');
+  container.innerHTML='';
+  for(let i=13;i>=0;i--){
+    const d=new Date(TODAY);d.setDate(d.getDate()-i);
+    const ds=d.toDateString();
+    const div=document.createElement('div');
+    div.className='streak-day';
+    div.textContent=d.getDate();
+    if(qtData.streak[ds])div.classList.add('read');
+    if(ds===TODAY_STR)div.classList.add('today');
+    div.title=d.toLocaleDateString('ur-PK',{month:'short',day:'numeric'});
+    container.appendChild(div);
+  }
+}
+
+function saveQuranNote(){
+  const note=document.getElementById('quranNote').value;
+  qtData.notes=note;saveQt();showToast('📝 نوٹ محفوظ ہو گیا');
+}
+
+function initQuranTab(){
+  document.getElementById('quranNote').value=qtData.notes||'';
+  renderParaGrid();
+  renderAshraDuas(RAMADAN_DAY);
+}
+
+// ═══ HISTORY ═══
+let histFilter='all';
+function saveHistory(done){
+  const hist=JSON.parse(localStorage.getItem(KEY_HIST)||'{}');
+  hist[TODAY_STR]={done,ramadanDay:RAMADAN_DAY,greg:TODAY.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  localStorage.setItem(KEY_HIST,JSON.stringify(hist));
+}
+function renderHistory(){
+  const hist=JSON.parse(localStorage.getItem(KEY_HIST)||'{}');
+  const container=document.getElementById('history-list');
+  const total=12;
+  const entries=Object.entries(hist).sort((a,b)=>new Date(b[0])-new Date(a[0]));
+  const filtered=entries.filter(([ds,d])=>{
+    const p=Math.round((d.done.length/total)*100);
+    if(histFilter==='full')return p===100;
+    if(histFilter==='partial')return p>0&&p<100;
+    return true;
+  });
+  if(!filtered.length){
+    container.innerHTML='<div class="history-empty"><span class="ei">📭</span><p>ابھی کوئی تاریخ نہیں<br>اعمال مکمل کریں تو یہاں نظر آئیں گے</p></div>';
+    return;
+  }
+  const allIds=['d1','d2','d3','d4','d5','d6','d7','d8','d9','d10','d11','d12'];
+  container.innerHTML=filtered.map(([ds,d])=>{
+    const done=d.done||[];
+    const pct=Math.round((done.length/total)*100);
+    const isToday=ds===TODAY_STR;
+    const badge=pct===100?'⭐ بہترین دن!':pct>=50?'✅ اچھی کوشش':pct>0?'⚡ شروع کیا':'❌ ریکارڈ نہیں';
+    const acts=allIds.map(id=>`<div class="ha-item ${done.includes(id)?'done':'missed'}"><div class="ha-dot"></div><span>${HABIT_LABELS[id]||id}</span></div>`).join('');
+    return `<div class="history-day" id="hd-${ds.replace(/\s/g,'-')}">
+      <div class="history-day-header" onclick="toggleHDay('${ds.replace(/\s/g,'-')}')">
+        <div class="hdh-left">
+          <div class="hdh-num">${d.ramadanDay}</div>
+          <div class="hdh-info">
+            <div class="hdh-title">رمضان دن ${d.ramadanDay} ${isToday?'<span style="font-size:0.6rem;background:rgba(45,212,191,0.12);color:var(--teal);border:1px solid rgba(45,212,191,0.25);border-radius:4px;padding:1px 6px;margin-right:5px">آج</span>':''}</div>
+            <div class="hdh-greg">${d.greg} · ${badge}</div>
+          </div>
+        </div>
+        <div class="hdh-right">
+          <span class="hdh-score">${done.length}/${total}</span>
+          <div class="hdh-bar"><div class="hdh-fill" style="width:${pct}%"></div></div>
+          <span class="hdh-chevron">▼</span>
+        </div>
+      </div>
+      <div class="history-actions">
+        <div class="ha-summary"><span>مکمل: <span class="has-val">${pct}%</span></span><span>اعمال: <span class="has-val">${done.length}</span></span><span>چھوٹے: <span class="has-val">${total-done.length}</span></span></div>
+        <div class="ha-grid">${acts}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleHDay(id){const el=document.getElementById('hd-'+id);if(el)el.classList.toggle('open')}
+function filterHistory(type,btn){
+  histFilter=type;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+function clearHistory(){
+  if(confirm('تمام تاریخ مٹا دیں؟')){{localStorage.removeItem(KEY_HIST);renderHistory();}}
+}
+
+// ═══ TOAST ═══
+function showToast(msg='✅ بارک اللہ فیک!'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ═══ TABS ═══
+function goTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='history')renderHistory();
+  if(id==='quran')initQuranTab();
+  if(id==='duas')renderAshraDuas(RAMADAN_DAY);
+}
+
+// ═══ INIT ═══
+loadState();
+renderAshraDuas(RAMADAN_DAY);
+
+// Defer Quran chart init
+setTimeout(()=>{
+  renderParaGrid();
+},300);
+</script>
+</body>
+</html>
